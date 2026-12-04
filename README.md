@@ -1,16 +1,18 @@
 # 👋 yeungtuzi
 
-**第一关注：[Xiaotu-LLM](https://github.com/yeungtuzi/Xiaotu-LLM)** —— 面向超大 MoE 模型的推理加速架构，
-以 vLLM 插件形式提供：CPU MoE 引擎（AVX512-VNNI / BF16 / MXFP4 / FP8）+ GPU 流式长 prefill，
-已支持 SM80（A100）与摩尔线程 MUSA（S4000 双卡）。其余仓库多围绕 **摩尔线程 M1000（MTGPU / ARM64）**
-上的系统、桌面、工具链与游戏栈展开。
+**第一关注：[xiaotu-sglang](https://github.com/yeungtuzi/xiaotu-sglang)** —— 基于 sglang-musa 的推理引擎，
+统一支持 CUDA 与 MUSA（MTT S5000 / M1000），权重可全驻留 GPU，也可 GPU+CPU 分层混合推理；
+CPU MoE 引擎与 GPU 流式长 prefill 沿用同作者前作 **Xiaotu-LLM** 的方法（该仓库现处于**维护状态**，不再积极开发）。
+其余仓库多围绕 **摩尔线程 M1000（MTGPU / ARM64）** 上的系统、桌面、工具链与游戏栈展开。
 
 ## 🧠 第一关注：LLM 推理
 
 | 项目 | 说明 |
 |---|---|
-| [Xiaotu-LLM](https://github.com/yeungtuzi/Xiaotu-LLM) | **XTU = X Transformers Unity**：vLLM 主线插件 + CPU MoE 引擎，混合（CPU-expert + GPU）推理加速；12 小时满载压测通过；含 MUSA 初步支持 |
-| [vllm](https://github.com/yeungtuzi/vllm) | vLLM fork，承载 XTU 相关的开发线 |
+| [xiaotu-sglang](https://github.com/yeungtuzi/xiaotu-sglang) | **当前积极开发**：SGLang（sglang-musa）分支，CUDA / MUSA 双后端；覆盖 DeepSeek-V4.1-Flash（GPU+CPU 混合）、Qwen3.8-Flash-Next（MXFP4，TP=2/TP=4 全驻留）与 Qwen4-35B-A3B（CUDA / MUSA / MTT M1000）；含 MP31 FP8 prefill、原生 MXFP4 MoE、低延迟 LSA all-reduce 等 MUSA 平台改进 |
+| [Xiaotu-LLM](https://github.com/yeungtuzi/Xiaotu-LLM) | **维护状态（不再积极开发）**，后续开发已迁至 xiaotu-sglang：vLLM 插件 + CPU MoE 引擎（AVX512-VNNI / BF16 / MXFP4 / FP8）+ GPU 流式长 prefill 的混合推理实现 |
+| [xiaotu-moe](https://github.com/yeungtuzi/xiaotu-moe) | CPU MoE 推理引擎（Apache-2.0）：量化 MoE 模型的 CPU 侧专家计算，供 xiaotu-sglang 混合推理调用 |
+| [vllm](https://github.com/yeungtuzi/vllm) | vLLM fork，承载 XTU 相关的开发线（维护） |
 | [aibook-llm-prune](https://github.com/yeungtuzi/aibook-llm-prune) | AIBOOK M1000 上的 Qwen3.6-35B-A3B 端侧推理：160 专家全驻留 coder 20.4 tok/s；256 + 128 热专家 13.2 tok/s；96 + 运维 N-gram 15–32 tok/s；全程保持 >6 GB 余量 |
 
 ## 🎮 游戏与模拟器
@@ -51,6 +53,6 @@
 ## 🔗 主题与列表
 
 - 仓库统一打了 [`mtgpu`](https://github.com/topics/mtgpu) / [`moore-threads`](https://github.com/topics/moore-threads) topic；
-- GitHub List：**[MUSA](https://github.com/stars/yeungtuzi/lists/musa)** — `mtgpu-*`、`reunion-lite`、`Xiaotu-LLM` 的合集。
+- GitHub List：**[MUSA](https://github.com/stars/yeungtuzi/lists/musa)** — `mtgpu-*`、`reunion-lite`、`xiaotu-sglang`（含维护中的 `Xiaotu-LLM`）的合集。
 
 更多仓库见 [Repositories](https://github.com/yeungtuzi?tab=repositories)。
