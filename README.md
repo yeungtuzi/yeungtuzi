@@ -5,12 +5,12 @@
 CPU MoE 引擎与 GPU 流式长 prefill 沿用同作者前作 **Xiaotu-LLM** 的方法（该仓库现处于**维护状态**，不再积极开发）。
 其余仓库多围绕 **摩尔线程 M1000（MTGPU / ARM64）** 上的系统、桌面、工具链与游戏栈展开。
 
-## 🧠 第一关注：AI Infra
+## 🧠 AI Infra
 
 | 项目 | 说明 |
 |---|---|
-| [deepinfer-musa](https://github.com/yeungtuzi/deepinfer-musa) | **当前积极开发**：DeepInfer 推理框架的 MUSA（MTT S5000）移植与性能优化：DeepSeek-V4.1-Flash 8 卡 `DP=8 / EP=8 / CP=1` + Host Engram、MP31 原生内核（MXFP4 MegaMoE、DSpark/DFlash 采样/验证算子）与 MUSA Graph |
-| [xiaotu-sglang](https://github.com/yeungtuzi/xiaotu-sglang) | SGLang（sglang-musa）分支，CUDA / MUSA 双后端；覆盖 DeepSeek-V4.1-Flash（GPU+CPU 混合）、Qwen3.8-Flash-Next（MXFP4，TP=2/TP=4 全驻留）与 Qwen4-35B-A3B（CUDA / MUSA / MTT M1000）；含 MP31 FP8 prefill、原生 MXFP4 MoE、低延迟 LSA all-reduce 等 MUSA 平台改进 |
+| [deepinfer-musa](https://github.com/yeungtuzi/deepinfer-musa) | **积极开发中**：DeepInfer 推理框架的 MUSA（MTT S5000）移植与性能优化：DeepSeek-V4.1-Flash 8 卡 `DP=8 / EP=8 / CP=1` + Host Engram、MP31 原生内核（MXFP4 MegaMoE、DSpark/DFlash 采样/验证算子）与 MUSA Graph |
+| [xiaotu-sglang](https://github.com/yeungtuzi/xiaotu-sglang) | **当前积极开发**：SGLang（sglang-musa）分支，CUDA / MUSA 双后端；覆盖 DeepSeek-V4.1-Flash（GPU+CPU 混合）、Qwen3.8-Flash-Next（MXFP4，TP=2/TP=4 全驻留）与 Qwen4-35B-A3B（CUDA / MUSA / MTT M1000）；含 MP31 FP8 prefill、原生 MXFP4 MoE、低延迟 LSA all-reduce 等 MUSA 平台改进 |
 | [xiaotu-moe](https://github.com/yeungtuzi/xiaotu-moe) | CPU MoE 推理引擎（Apache-2.0）：量化 MoE 模型的 CPU 侧专家计算，供 xiaotu-sglang 混合推理调用 |
 | [Xiaotu-LLM](https://github.com/yeungtuzi/Xiaotu-LLM) | **已退役 / 维护状态（不再积极开发）**：vLLM 插件 + CPU MoE 引擎（AVX512-VNNI / BF16 / MXFP4 / FP8）+ GPU 流式长 prefill 的混合推理实现（SM80 / MUSA）；其 CPU MoE 引擎与 GPU 流式长 prefill 方法由 xiaotu-sglang 沿用 |
 
