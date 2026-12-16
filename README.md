@@ -1,7 +1,8 @@
 # 👋 yeungtuzi
 
-**第一关注：[deepinfer-musa](https://github.com/yeungtuzi/deepinfer-musa)** —— 把 DeepSeek 官方 DeepInfer 推理框架移植到 MUSA（MTT S5000），
-支持 DeepSeek-V4.1-Flash 8 卡 EP=8 + Host Engram、MP31 原生内核与 MUSA Graph。
+**第一关注：[xiaotu-sglang](https://github.com/yeungtuzi/xiaotu-sglang)** —— 基于 sglang-musa 的推理引擎，
+统一支持 CUDA 与 MUSA（MTT S5000 / M1000），权重可全驻留 GPU，也可 GPU+CPU 分层混合推理；
+CPU MoE 引擎与 GPU 流式长 prefill 沿用同作者前作 **Xiaotu-LLM** 的方法（该仓库现处于**维护状态**，不再积极开发）。
 其余仓库多围绕 **摩尔线程 M1000（MTGPU / ARM64）** 上的系统、桌面、工具链与游戏栈展开。
 
 ## 🧠 第一关注：AI Infra
